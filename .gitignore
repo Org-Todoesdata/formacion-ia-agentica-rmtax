@@ -1,0 +1,23 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales de Office (se crean al abrir un Word o un Excel)
+~$*
+*.tmp
+
+# Configuración personal de Claude Code (no se comparte)
+.claude/settings.local.json
+
+# Secretos: nunca en el repositorio
+.env
+.env.*
+*.pem
+*.key
+
+# Carpeta local para lo que no debe salir de tu ordenador (S2.13)
+privado/
+
+# Herramientas
+node_modules/

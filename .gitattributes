@@ -1,0 +1,8 @@
+# Normaliza los finales de línea
+* text=auto
+# Los correos (.eml) llevan CRLF, como exige el formato
+*.eml text eol=crlf
+# Binarios
+*.docx binary
+*.xlsx binary
+*.png binary

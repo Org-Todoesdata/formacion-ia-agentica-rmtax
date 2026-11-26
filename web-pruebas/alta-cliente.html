@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alta de cliente · Despacho Ejemplo Asesores</title>
+<style>
+  :root {
+    --azul: #1f3a5f;
+    --azul-claro: #e8eef6;
+    --texto: #1f2933;
+    --gris: #6b7280;
+    --borde: #cfd8e3;
+    --fondo: #f5f7fa;
+    --ok: #1d7a46;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--texto);
+    background: var(--fondo);
+    line-height: 1.45;
+  }
+  header {
+    background: var(--azul);
+    color: #fff;
+    padding: 16px 24px;
+  }
+  header .marca { font-weight: 700; font-size: 18px; }
+  header .sub { opacity: .8; font-size: 13px; }
+  main { max-width: 860px; margin: 24px auto 48px; padding: 0 16px; }
+  h1 { font-size: 24px; margin: 0 0 4px; color: var(--azul); }
+  .aviso {
+    font-size: 13px; color: var(--gris); margin: 0 0 20px;
+  }
+  form {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 8px 24px 24px;
+  }
+  fieldset { border: 0; padding: 0; margin: 20px 0 0; }
+  legend {
+    font-weight: 700; color: var(--azul); font-size: 15px;
+    padding: 0 0 6px; border-bottom: 1px solid var(--azul-claro); width: 100%;
+    margin-bottom: 12px;
+  }
+  .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .ancho { grid-column: 1 / -1; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea {
+    width: 100%; padding: 8px 10px; font: inherit; font-size: 14px;
+    border: 1px solid var(--borde); border-radius: 6px; background: #fff; color: var(--texto);
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #9db7d8; border-color: var(--azul); }
+  textarea { min-height: 72px; resize: vertical; }
+  .casillas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 14px; }
+  .casillas label { font-weight: 400; display: flex; gap: 6px; align-items: center; margin: 0; }
+  .acciones { display: flex; gap: 12px; margin-top: 24px; align-items: center; }
+  button {
+    font: inherit; font-size: 14px; padding: 9px 20px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--azul);
+  }
+  button[type=submit] { background: var(--azul); color: #fff; font-weight: 600; }
+  button[type=reset] { background: #fff; color: var(--azul); }
+  #mensaje {
+    display: none; margin-top: 20px; padding: 12px 16px; border-radius: 6px;
+    background: #e7f5ec; color: var(--ok); border: 1px solid #b9e0c8; font-weight: 600;
+  }
+  footer { text-align: center; font-size: 12px; color: var(--gris); margin-top: 16px; }
+  @media (max-width: 640px) {
+    .rejilla { grid-template-columns: 1fr; }
+    .casillas { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">Despacho Ejemplo Asesores, S.L.P.</div>
+  <div class="sub">Gestión interna · Clientes</div>
+</header>
+<main>
+  <h1>Alta de cliente</h1>
+  <p class="aviso">Página local de pruebas para la formación. El formulario no envía nada: todo se queda en esta página.</p>
+
+  <form id="alta" autocomplete="off" novalidate>
+    <fieldset>
+      <legend>Datos identificativos</legend>
+      <div class="rejilla">
+        <div class="ancho">
+          <label for="razon_social">Razón social o nombre</label>
+          <input type="text" id="razon_social" name="razon_social">
+        </div>
+        <div>
+          <label for="nif">NIF o NIE</label>
+          <input type="text" id="nif" name="nif">
+        </div>
+        <div>
+          <label for="forma_juridica">Forma jurídica</label>
+          <select id="forma_juridica" name="forma_juridica">
+            <option value="">Elija una opción</option>
+            <option>Sociedad limitada</option>
+            <option>Sociedad limitada en constitución</option>
+            <option>Sociedad anónima</option>
+            <option>Persona física, autónomo</option>
+            <option>Persona física no residente</option>
+            <option>Comunidad de bienes</option>
+            <option>Otra</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Domicilio</legend>
+      <div class="rejilla">
+        <div class="ancho">
+          <label for="direccion">Dirección</label>
+          <input type="text" id="direccion" name="direccion">
+        </div>
+        <div>
+          <label for="codigo_postal">Código postal</label>
+          <input type="text" id="codigo_postal" name="codigo_postal">
+        </div>
+        <div>
+          <label for="municipio">Municipio</label>
+          <input type="text" id="municipio" name="municipio">
+        </div>
+        <div>
+          <label for="provincia">Provincia o país</label>
+          <input type="text" id="provincia" name="provincia">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Actividad y obligaciones</legend>
+      <div class="rejilla">
+        <div class="ancho">
+          <label for="actividad">Actividad</label>
+          <textarea id="actividad" name="actividad"></textarea>
+        </div>
+        <div class="ancho">
+          <label>Obligaciones fiscales</label>
+          <div class="casillas">
+            <label><input type="checkbox" name="obligaciones" value="303"> 303 · IVA</label>
+            <label><input type="checkbox" name="obligaciones" value="420"> 420 · IGIC</label>
+            <label><input type="checkbox" name="obligaciones" value="111"> 111 · retenciones</label>
+            <label><input type="checkbox" name="obligaciones" value="115"> 115 · alquileres</label>
+            <label><input type="checkbox" name="obligaciones" value="130"> 130 · IRPF</label>
+            <label><input type="checkbox" name="obligaciones" value="202"> 202 · pagos IS</label>
+            <label><input type="checkbox" name="obligaciones" value="200"> 200 · sociedades</label>
+            <label><input type="checkbox" name="obligaciones" value="210"> 210 · no residentes</label>
+            <label><input type="checkbox" name="obligaciones" value="216"> 216 · retenciones no residentes</label>
+            <label><input type="checkbox" name="obligaciones" value="cuentas"> Cuentas anuales</label>
+            <label><input type="checkbox" name="obligaciones" value="100"> 100 · renta</label>
+          </div>
+        </div>
+        <div class="ancho">
+          <label for="obligaciones_notas">Otras obligaciones o pendientes de confirmar</label>
+          <input type="text" id="obligaciones_notas" name="obligaciones_notas">
+        </div>
+        <div>
+          <label for="volumen">Facturas al mes (aproximado)</label>
+          <input type="text" id="volumen" name="volumen">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Persona de contacto</legend>
+      <div class="rejilla">
+        <div class="ancho">
+          <label for="contacto_nombre">Nombre y cargo</label>
+          <input type="text" id="contacto_nombre" name="contacto_nombre">
+        </div>
+        <div>
+          <label for="contacto_email">Correo electrónico</label>
+          <input type="email" id="contacto_email" name="contacto_email">
+        </div>
+        <div>
+          <label for="contacto_telefono">Teléfono</label>
+          <input type="tel" id="contacto_telefono" name="contacto_telefono">
+        </div>
+        <div class="ancho">
+          <label for="observaciones">Observaciones</label>
+          <textarea id="observaciones" name="observaciones"></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="acciones">
+      <button type="submit">Enviar</button>
+      <button type="reset">Borrar</button>
+    </div>
+    <div id="mensaje" role="status">Formulario enviado (prueba). No se ha enviado nada a ningún sitio.</div>
+  </form>
+  <footer>Material ficticio de formación · Despacho Ejemplo Asesores, S.L.P.</footer>
+</main>
+<script>
+  // No se envía nada: solo se muestra un mensaje en la propia página.
+  document.getElementById('alta').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('mensaje').style.display = 'block';
+  });
+  document.getElementById('alta').addEventListener('reset', function () {
+    document.getElementById('mensaje').style.display = 'none';
+  });
+</script>
+</body>
+</html>
