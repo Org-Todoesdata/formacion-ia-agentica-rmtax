@@ -1,6 +1,6 @@
 # Tu siguiente agente
 
-**Tarea después de la sesión 3 (S3.34).** Parte de tus tareas candidatas (`fichas/tareas-candidatas.md`) y rellena los cinco pasos con los que se construyó el agente de presupuestos.
+**Tarea después de la sesión 3 (S3.34).** Parte de tus tareas candidatas (`fichas/tareas-candidatas.md`) y rellena los cinco pasos con los que se construyó el agente de propuestas.
 
 **Nombre**: <!-- rellena -->
 

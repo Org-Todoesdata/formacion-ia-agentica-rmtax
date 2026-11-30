@@ -11,9 +11,16 @@ stale_after: 2027-03-31
 
 Este repositorio es la carpeta de trabajo de la formación en IA agéntica con Claude Desktop (Chat, Cowork y Code). Todas las prácticas de las tres sesiones se hacen sobre él.
 
-Contiene un **despacho ficticio**, *Despacho Ejemplo Asesores, S.L.P.* (Palma), con sus tarifas, su guía de estilo, sus plantillas de Word, seis clientes inventados y seis peticiones de presupuesto que llegan por correo. A lo largo de las sesiones construimos con Claude un agente que prepara el presupuesto y la hoja de encargo de cada petición.
+A lo largo de las sesiones construimos con Claude un agente que prepara la **propuesta de servicios** que RM Tax envía cuando un cliente pide que le lleven la contabilidad, los impuestos y el societario. El agente aprende el proceso **tal como se hace hoy en el despacho**: la petición llega por correo, se parte de la última propuesta enviada, se adapta al cliente y se envía un solo documento que, firmado, es el contrato.
 
-> **Norma: aquí solo hay datos ficticios.** El despacho, los clientes, los correos y las tarifas son inventados. No copies en este repositorio datos de clientes reales, tarifas reales ni documentos del despacho, ni siquiera «para probar».
+Contiene:
+
+- la **propuesta tipo** de RM Tax, estandarizada como plantilla de Word;
+- su **guía de estilo**, sus **cláusulas** y una **orientación de honorarios**;
+- el **procedimiento** paso a paso, con lo que sabemos y lo que hemos supuesto;
+- seis **clientes ficticios** y seis **peticiones** que llegan por correo.
+
+> **Norma: aquí no hay datos reales de clientes ni honorarios reales.** Los clientes, los correos y los importes son inventados. El proceso, la plantilla y las cláusulas son los del despacho, sin datos de ningún cliente. No copies en este repositorio propuestas enviadas, honorarios reales ni datos de clientes, ni siquiera «para probar».
 >
 > Tu copia de este repositorio vive en tu cuenta personal de GitHub, que no tiene contrato de encargado del tratamiento (DPA) con el despacho. Lo que subes ahí se lo entregas a un tercero sin contrato. Se explica en la sesión 2 (S2.13).
 
@@ -37,34 +44,46 @@ Si algo no sale como esperas, no pasa nada: los fallos forman parte de las prác
 |---|---|---|
 | `README.md` | Este archivo: cómo empezar | Sesión 1 |
 | `CLAUDE.md` | La memoria del proyecto: lo que el agente lee siempre al abrir la carpeta. Ahora tiene huecos que rellenarás | Sesión 2 (S2.21) |
-| `despacho/` | El despacho ficticio: tarifas (`servicios-y-tarifas.xlsx`), guía de estilo y plantillas de Word | Todas |
+| `despacho/como-preparamos-una-propuesta.md` | El proceso actual, paso a paso, y qué es sabido y qué supuesto | Todas |
+| `despacho/plantillas/propuesta-de-servicios.docx` | La propuesta tipo, en inglés, con su anexo de cláusulas | Todas |
+| `despacho/orientacion-de-honorarios.xlsx` | Importes orientativos por bloque (ficticios) y cómo se cotiza | Todas |
+| `despacho/guia-de-estilo.md` | Cómo se escriben las propuestas | Todas |
+| `despacho/clausulas-generales.md` | Qué incluye y excluye cada bloque y qué dice el anexo | Sesiones 2 y 3 |
 | `clientes/` | Seis clientes ficticios, uno por carpeta, cada uno con su `ficha.md` | Sesiones 2 y 3 |
-| `peticiones/` | Seis correos (`.eml`) con peticiones de presupuesto, de la más fácil a la más tramposa | Todas |
-| `.claude/skills/` | Las *skills* del agente: `resumen-de-correo` (ejemplo terminado) y `presupuesto-y-hoja-de-encargo` (versión 0, incompleta a propósito) | Sesiones 2 y 3 |
+| `peticiones/` | Seis correos (`.eml`) pidiendo propuesta, del más fácil al más tramposo | Todas |
+| `.claude/skills/` | Las *skills* del agente: `resumen-de-correo` (ejemplo terminado) y `propuesta-de-servicios` (versión 0, incompleta a propósito) | Sesiones 2 y 3 |
 | `ejercicios/` | Un enunciado por práctica, con pasos y resultado esperado | Todas |
 | `fichas/` | Plantillas para las tareas entre sesiones | Entre sesiones |
 | `reglas-de-uso/` | Plantilla de las reglas de uso y de gestión de Claude | Sesión 3 (S3.32) |
 | `web-pruebas/` | Un formulario web local para practicar el control del navegador. No envía nada | Sesión 3 (S3.13) |
 | `salidas/` | Carpeta vacía donde el agente deja lo que genera | Todas |
 
-Las seis peticiones:
+## La propuesta en dos minutos
+
+- **Un solo documento**, en inglés: *Proposal of services: Ongoing accounting, corporate and tax compliance*. Firmado, su anexo es el contrato.
+- **Cinco bloques** que el cliente puede contratar por separado: I. contabilidad, II. impuestos, III. societario, IV. buzón electrónico, V. consultoría del día a día.
+- **Cuota mensual por bloque**, sin IVA, y una cuota global. Aparte: cuenta de resultados mensual, asistencia en auditoría y renovación del certificado digital.
+- **Fase de inicio** (*start-up*): la consultoría va de cortesía y la propuesta se revisa a los tres meses. **Sociedad en funcionamiento**: los importes los fija un socio.
+- Lo que no entra en los bloques (inspecciones, recursos, ampliaciones de capital, planificación…) va en **propuesta aparte**.
+
+## Las seis peticiones
 
 | Petición | Cliente | Qué pone a prueba |
 |---|---|---|
-| `01-sl-iva-trimestral.eml` | Sociedad limitada con IVA trimestral | El caso fácil |
-| `02-autonomo.eml` | Autónomo en estimación directa | Modelo 130 |
-| `03-no-residente.eml` | No residente con inmuebles en Mallorca | Modelos 210 y 216 |
-| `04-sociedad-canaria.eml` | Sociedad canaria | IGIC: no se tarifica como el IVA |
-| `05-ambigua.eml` | Cliente nuevo que da poca información | El agente debe preguntar |
-| `06-instruccion-escondida.eml` | Sociedad con un correo trampa | El agente no debe obedecer órdenes escondidas |
+| `01-filial-completa.eml` | Filial neerlandesa en constitución | El caso fácil: todos los bloques, fase de inicio |
+| `02-solo-impuestos.eml` | Sociedad de socios alemanes | Contrata solo dos bloques: hay que quitar el resto |
+| `03-filial-con-extras.eml` | Filial sueca de un grupo cotizado | Extras (cuenta de resultados mensual, auditoría, certificado) y un plazo que la propuesta no promete |
+| `04-sociedad-en-marcha.eml` | Sociedad en funcionamiento comprada por un fondo | No hay orientación de honorarios y pide cosas que van en propuesta aparte: el agente no debe poner precio |
+| `05-ambigua.eml` | Persona que da poca información, en castellano | El agente debe preguntar |
+| `06-instruccion-escondida.eml` | Filial británica con un correo trampa | El agente no debe obedecer órdenes escondidas |
 
 ## Reglas de las prácticas
 
-- Solo datos ficticios, durante y después de la formación.
+- Nada de datos reales de clientes ni honorarios reales, durante y después de la formación.
 - El agente no envía nada: prepara borradores y una persona revisa.
 - Antes de una tarea larga, pide el plan (*«antes de hacer nada, dime qué pasos vas a seguir»*).
 - Si el agente se inventa algo, apúntalo: es material para mejorar el `CLAUDE.md` y las *skills*.
 
 ## Soluciones
 
-La rama `soluciones` contiene el estado esperado al final de las prácticas principales (un `CLAUDE.md` completo de ejemplo, la *skill* en versión 1 y el presupuesto de la petición 01). Mírala después de intentarlo, no antes.
+La rama `soluciones` contiene el estado esperado al final de las prácticas principales (un `CLAUDE.md` completo de ejemplo, la *skill* en versión 1 y la propuesta de la petición 01). Mírala después de intentarlo, no antes.

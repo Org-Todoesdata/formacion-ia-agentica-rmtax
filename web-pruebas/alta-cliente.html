@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alta de cliente · Despacho Ejemplo Asesores</title>
+<title>Alta de cliente · RM Tax</title>
 <style>
   :root {
     --azul: #1f3a5f;
@@ -77,7 +77,7 @@
 </head>
 <body>
 <header>
-  <div class="marca">Despacho Ejemplo Asesores, S.L.P.</div>
+  <div class="marca">RM Tax · Ramallo Montis Tax</div>
   <div class="sub">Gestión interna · Clientes</div>
 </header>
 <main>
@@ -135,30 +135,26 @@
     </fieldset>
 
     <fieldset>
-      <legend>Actividad y obligaciones</legend>
+      <legend>Actividad y servicios</legend>
       <div class="rejilla">
         <div class="ancho">
           <label for="actividad">Actividad</label>
           <textarea id="actividad" name="actividad"></textarea>
         </div>
         <div class="ancho">
-          <label>Obligaciones fiscales</label>
+          <label>Servicios que pide</label>
           <div class="casillas">
-            <label><input type="checkbox" name="obligaciones" value="303"> 303 · IVA</label>
-            <label><input type="checkbox" name="obligaciones" value="420"> 420 · IGIC</label>
-            <label><input type="checkbox" name="obligaciones" value="111"> 111 · retenciones</label>
-            <label><input type="checkbox" name="obligaciones" value="115"> 115 · alquileres</label>
-            <label><input type="checkbox" name="obligaciones" value="130"> 130 · IRPF</label>
-            <label><input type="checkbox" name="obligaciones" value="202"> 202 · pagos IS</label>
-            <label><input type="checkbox" name="obligaciones" value="200"> 200 · sociedades</label>
-            <label><input type="checkbox" name="obligaciones" value="210"> 210 · no residentes</label>
-            <label><input type="checkbox" name="obligaciones" value="216"> 216 · retenciones no residentes</label>
-            <label><input type="checkbox" name="obligaciones" value="cuentas"> Cuentas anuales</label>
-            <label><input type="checkbox" name="obligaciones" value="100"> 100 · renta</label>
+            <label><input type="checkbox" name="obligaciones" value="I"> I · Accounting compliance (contabilidad)</label>
+            <label><input type="checkbox" name="obligaciones" value="II"> II · Tax compliance (impuestos)</label>
+            <label><input type="checkbox" name="obligaciones" value="III"> III · Corporate compliance (societario)</label>
+            <label><input type="checkbox" name="obligaciones" value="IV"> IV · Electronic postbox (buzón electrónico)</label>
+            <label><input type="checkbox" name="obligaciones" value="V"> V · Ongoing consultancy (consultoría)</label>
+            <label><input type="checkbox" name="obligaciones" value="pyg"> Extra · Cuenta de resultados mensual</label>
+            <label><input type="checkbox" name="obligaciones" value="auditoria"> Extra · Asistencia en auditoría</label>
           </div>
         </div>
         <div class="ancho">
-          <label for="obligaciones_notas">Otras obligaciones o pendientes de confirmar</label>
+          <label for="obligaciones_notas">Fase (inicio o en funcionamiento) y datos pendientes de confirmar</label>
           <input type="text" id="obligaciones_notas" name="obligaciones_notas">
         </div>
         <div>
@@ -196,7 +192,7 @@
     </div>
     <div id="mensaje" role="status">Formulario enviado (prueba). No se ha enviado nada a ningún sitio.</div>
   </form>
-  <footer>Material ficticio de formación · Despacho Ejemplo Asesores, S.L.P.</footer>
+  <footer>Material de formación · Clientes ficticios · RM Tax</footer>
 </main>
 <script>
   // No se envía nada: solo se muestra un mensaje en la propia página.

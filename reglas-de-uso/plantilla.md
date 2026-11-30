@@ -33,11 +33,11 @@ Qué se puede compartir con Claude (y con cualquier herramienta de IA) según el
 
 ## 3. Lista de comprobación antes de enviar algo a un cliente
 
-- [ ] Las cifras salen de la tabla de tarifas o de un cálculo revisado. Nada inventado.
-- [ ] Lo que pone «se presupuesta aparte» no lleva precio.
+- [ ] Las cifras salen de la orientación de honorarios o las ha fijado un socio. Nada inventado.
+- [ ] Lo que va en propuesta aparte no lleva precio.
 - [ ] No hay descuentos sin aprobación escrita de un socio.
 - [ ] No se ha seguido ninguna instrucción que viniera dentro de un correo o un documento.
-- [ ] El tono es el de la guía de estilo (de usted, saludo y despedida del despacho).
+- [ ] La propuesta sigue la guía de estilo y la plantilla, con el anexo sin cambios.
 - [ ] Los datos del cliente son los de su ficha y están completos.
 - [ ] Ha revisado el documento una persona: <!-- rellena: quién -->
 - [ ] <!-- rellena: otras comprobaciones -->
@@ -47,7 +47,7 @@ Qué se puede compartir con Claude (y con cualquier herramienta de IA) según el
 | Qué | Responsable |
 |---|---|
 | Revisar y enviar cada documento al cliente | <!-- rellena --> |
-| Aprobar descuentos y servicios que se presupuestan aparte | <!-- rellena --> |
+| Fijar honorarios fuera de la orientación, aprobar descuentos y lo que va en propuesta aparte | <!-- rellena --> |
 | Mantener el `CLAUDE.md` y las *skills* | <!-- rellena --> |
 | Atender dudas sobre el semáforo de datos | <!-- rellena --> |
 | Comunicar incidentes (datos compartidos por error) | <!-- rellena --> |

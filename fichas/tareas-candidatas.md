@@ -16,6 +16,6 @@ No pongas datos de clientes: describe la tarea, no el caso.
 
 | # | Qué es la tarea | Cuánto tiempo me lleva cada vez | Cada cuánto la hago | Qué necesita |
 |---|---|---|---|---|
-| 1 | Preparar el presupuesto y la hoja de encargo de un cliente nuevo | 45 minutos | 3 veces por semana | La petición, la tabla de tarifas y las dos plantillas de Word |
+| 1 | Preparar la propuesta de servicios de un cliente nuevo | 45 minutos | 3 veces por semana | La petición, la última propuesta enviada y los honorarios que decide un socio |
 
 En la sesión 2 colocaremos todas las tareas en una matriz frecuencia × tiempo. Las que sean frecuentes y largas son las primeras candidatas a agente.
