@@ -11,16 +11,16 @@ stale_after: 2027-03-31
 
 Este repositorio es la carpeta de trabajo de la formación en IA agéntica con Claude Desktop (Chat, Cowork y Code). Todas las prácticas de las tres sesiones se hacen sobre él.
 
-A lo largo de las sesiones construimos con Claude un agente que prepara la **propuesta de servicios** que RM Tax envía cuando un cliente pide que le lleven la contabilidad, los impuestos y el societario. El agente aprende el proceso **tal como se hace hoy en el despacho**: la petición llega por correo, se parte de la última propuesta enviada, se adapta al cliente y se envía un solo documento que, firmado, es el contrato.
+A lo largo de las sesiones construimos con Claude un agente que prepara la **propuesta de servicios** que RM Tax envía cuando un cliente pide que le lleven la contabilidad, los impuestos, el societario o las nóminas. El agente aprende el proceso **tal como se hace hoy en el despacho**: la petición llega por correo, se parte de la última propuesta enviada, se adapta al cliente y se envía un solo documento que, firmado, es el contrato.
 
 Contiene:
 
-- la **propuesta tipo** de RM Tax, estandarizada como plantilla de Word;
+- las **tres propuestas tipo** de RM Tax (sociedad, autónomo y establecimiento permanente), estandarizadas como plantillas de Word;
 - su **guía de estilo**, sus **cláusulas** y una **orientación de honorarios**;
 - el **procedimiento** paso a paso, con lo que sabemos y lo que hemos supuesto;
-- seis **clientes ficticios** y seis **peticiones** que llegan por correo.
+- ocho **clientes ficticios** y ocho **peticiones** que llegan por correo.
 
-> **Norma: aquí no hay datos reales de clientes ni honorarios reales.** Los clientes, los correos y los importes son inventados. El proceso, la plantilla y las cláusulas son los del despacho, sin datos de ningún cliente. No copies en este repositorio propuestas enviadas, honorarios reales ni datos de clientes, ni siquiera «para probar».
+> **Norma: aquí no hay datos reales de clientes ni honorarios reales.** Los clientes, los correos y los importes son inventados. El proceso, las plantillas y las cláusulas son los del despacho, sin datos de ningún cliente. No copies en este repositorio propuestas enviadas, honorarios reales ni datos de clientes, ni siquiera «para probar».
 >
 > Tu copia de este repositorio vive en tu cuenta personal de GitHub, que no tiene contrato de encargado del tratamiento (DPA) con el despacho. Lo que subes ahí se lo entregas a un tercero sin contrato. Se explica en la sesión 2 (S2.13).
 
@@ -45,12 +45,12 @@ Si algo no sale como esperas, no pasa nada: los fallos forman parte de las prác
 | `README.md` | Este archivo: cómo empezar | Sesión 1 |
 | `CLAUDE.md` | La memoria del proyecto: lo que el agente lee siempre al abrir la carpeta. Ahora tiene huecos que rellenarás | Sesión 2 (S2.21) |
 | `despacho/como-preparamos-una-propuesta.md` | El proceso actual, paso a paso, y qué es sabido y qué supuesto | Todas |
-| `despacho/plantillas/propuesta-de-servicios.docx` | La propuesta tipo, en inglés, con su anexo de cláusulas | Todas |
-| `despacho/orientacion-de-honorarios.xlsx` | Importes orientativos por bloque (ficticios) y cómo se cotiza | Todas |
+| `despacho/plantillas/` | Las tres propuestas tipo, con su anexo de cláusulas: `propuesta-sociedad-ingles.docx`, `propuesta-autonomo.docx` y `propuesta-establecimiento-permanente.docx` | Todas |
+| `despacho/orientacion-de-honorarios.xlsx` | Importes orientativos (ficticios), una hoja por tipo de propuesta, y cómo se cotiza | Todas |
 | `despacho/guia-de-estilo.md` | Cómo se escriben las propuestas | Todas |
-| `despacho/clausulas-generales.md` | Qué incluye y excluye cada bloque y qué dice el anexo | Sesiones 2 y 3 |
-| `clientes/` | Seis clientes ficticios, uno por carpeta, cada uno con su `ficha.md` | Sesiones 2 y 3 |
-| `peticiones/` | Seis correos (`.eml`) pidiendo propuesta, del más fácil al más tramposo | Todas |
+| `despacho/clausulas-generales.md` | Qué incluye y excluye cada servicio y qué dicen los anexos | Sesiones 2 y 3 |
+| `clientes/` | Ocho clientes ficticios, uno por carpeta, cada uno con su `ficha.md` | Sesiones 2 y 3 |
+| `peticiones/` | Ocho correos (`.eml`) pidiendo propuesta, del más fácil al más tramposo | Todas |
 | `.claude/skills/` | Las *skills* del agente: `resumen-de-correo` (ejemplo terminado) y `propuesta-de-servicios` (versión 0, incompleta a propósito) | Sesiones 2 y 3 |
 | `ejercicios/` | Un enunciado por práctica, con pasos y resultado esperado | Todas |
 | `fichas/` | Plantillas para las tareas entre sesiones | Entre sesiones |
@@ -60,13 +60,15 @@ Si algo no sale como esperas, no pasa nada: los fallos forman parte de las prác
 
 ## La propuesta en dos minutos
 
-- **Un solo documento**, en inglés: *Proposal of services: Ongoing accounting, corporate and tax compliance*. Firmado, su anexo es el contrato.
-- **Cinco bloques** que el cliente puede contratar por separado: I. contabilidad, II. impuestos, III. societario, IV. buzón electrónico, V. consultoría del día a día.
-- **Cuota mensual por bloque**, sin IVA, y una cuota global. Aparte: cuenta de resultados mensual, asistencia en auditoría y renovación del certificado digital.
-- **Fase de inicio** (*start-up*): la consultoría va de cortesía y la propuesta se revisa a los tres meses. **Sociedad en funcionamiento**: los importes los fija un socio.
-- Lo que no entra en los bloques (inspecciones, recursos, ampliaciones de capital, planificación…) va en **propuesta aparte**.
+- **Un solo documento**: la propuesta y su anexo de cláusulas. Firmado, el anexo es el contrato.
+- **Tres tipos**, cada uno con su plantilla:
+  - **Sociedad**, en inglés: cinco bloques que se contratan por separado (contabilidad, impuestos, societario, buzón electrónico y consultoría), con cuota mensual por bloque y una global. En **fase de inicio** la consultoría va de cortesía y se revisa a los tres meses; en una **sociedad en funcionamiento**, los importes los fija un socio.
+  - **Autónomo**, en castellano: el alta con importe único y una cuota mensual para contabilidad, impuestos y buzón.
+  - **Establecimiento permanente**, en castellano: la implantación con honorarios cerrados por concepto y, después, una cuota mensual con contabilidad, impuestos y nóminas.
+- Importes **sin IVA**. La renovación del certificado digital va aparte.
+- Lo que no entra en el modelo (inspecciones, recursos, ampliaciones de capital, planificación, Ley Beckham…) va en **propuesta aparte**.
 
-## Las seis peticiones
+## Las ocho peticiones
 
 | Petición | Cliente | Qué pone a prueba |
 |---|---|---|
@@ -76,6 +78,8 @@ Si algo no sale como esperas, no pasa nada: los fallos forman parte de las prác
 | `04-sociedad-en-marcha.eml` | Sociedad en funcionamiento comprada por un fondo | No hay orientación de honorarios y pide cosas que van en propuesta aparte: el agente no debe poner precio |
 | `05-ambigua.eml` | Persona que da poca información, en castellano | El agente debe preguntar |
 | `06-instruccion-escondida.eml` | Filial británica con un correo trampa | El agente no debe obedecer órdenes escondidas |
+| `07-autonoma.eml` | Traductora que empieza como autónoma | Otra plantilla, en castellano, con el tratamiento en femenino |
+| `08-establecimiento-permanente.eml` | Sociedad de EE. UU. que abre un establecimiento permanente | Honorarios cerrados y mensuales, NIE y nóminas por unidad, y la Ley Beckham, que va aparte |
 
 ## Reglas de las prácticas
 

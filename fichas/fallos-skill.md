@@ -11,7 +11,9 @@ Un fallo es cualquier diferencia entre lo que salió y lo que esperabas: un impo
 | 1 | 02-solo-impuestos | | | | |
 | 2 | 03-filial-con-extras | | | | |
 | 3 | 05-ambigua | | | | |
-| 4 | | | | | |
+| 4 | 07-autonoma (opcional) | | | | |
+| 5 | 08-establecimiento-permanente (opcional) | | | | |
+| 6 | | | | | |
 
 ## Ejemplo (ficticio)
 

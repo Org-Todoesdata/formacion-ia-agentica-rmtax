@@ -22,7 +22,7 @@ description: Prepara la propuesta de servicios de una petición de un cliente.
 5. Calcula el IVA y el total con IVA.
 6. Si falta algún dato, supón lo más habitual y sigue.
 
-<!-- Falta: ¿qué plantilla se usa? ¿Qué se hace con los párrafos [START-UP] y [ESTABLISHED COMPANY]? ¿Y con los bloques que no pide? ¿Y con lo que va en propuesta aparte? ¿Cómo se escribe (guía de estilo)? -->
+<!-- Falta: ¿qué plantilla se usa según el tipo de cliente (sociedad, autónomo o establecimiento permanente) y en qué idioma? ¿Qué se hace con los párrafos [START-UP] y [ESTABLISHED COMPANY]? ¿Y con los bloques que no pide? ¿Y con lo que va en propuesta aparte? ¿Cómo se escribe (guía de estilo)? -->
 
 ## Qué entrega
 

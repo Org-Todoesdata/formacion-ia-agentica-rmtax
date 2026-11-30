@@ -1,73 +1,78 @@
 # Guía de estilo de las propuestas
 
-Cómo escribe RM Tax sus propuestas de servicios. Sale de la última propuesta enviada (`despacho/plantillas/propuesta-de-servicios.docx`). Lo que no sale de ahí está marcado como **supuesto**.
+Cómo escribe RM Tax sus propuestas de servicios. Sale de las tres propuestas enviadas que están estandarizadas en `despacho/plantillas/`. Lo que no sale de ahí está marcado como **supuesto**.
 
 ## Idioma
 
-- Las propuestas se escriben **en inglés**. Es el único modelo que tenemos.
-- Si la petición llega en otro idioma, la propuesta se prepara igualmente en inglés y se avisa a quien revisa. No se traduce por cuenta propia. (**Supuesto**: no sabemos si hay propuestas en castellano).
+- Cada tipo de propuesta va en el idioma de su modelo: la de **sociedad, en inglés**; la de **autónomo** y la de **establecimiento permanente, en castellano**.
+- Si la petición llega en otro idioma que el del modelo que toca (por ejemplo, una sociedad que escribe en castellano), se avisa a quien revisa. No se traduce un modelo por cuenta propia. (**Supuesto**: solo tenemos un modelo de cada tipo).
 
-## Tono
+## Lo común a las tres
 
-- Formal y cortés, en primera persona del plural: *we*, *our*.
-- Los servicios se describen en condicional: «This section **would** cover…», «Our monthly fees **would** amount to…».
-- Las cláusulas del anexo van en futuro de obligación: «The Company **shall**…», «The Company **undertakes** to…».
-- Frases largas y precisas, de estilo jurídico. No se usan listas de viñetas fuera de los apartados i), ii) y del anexo a), b), c)…
-- Las siglas se explican la primera vez: «Value Added Tax ("VAT")», «Consumer Price Index (IPC)».
-- Los modelos fiscales se citan como *form* y número: «the annual Corporate Income Tax return (form 200)».
+- Formal y cortés, en primera persona del plural.
+- Los servicios se describen en **condicional**: «This section **would** cover…», «Este apartado **comprendería**…», «Los honorarios **ascenderían** a…».
+- Las cláusulas del anexo van en futuro de obligación: «The Company **shall**…», «El Cliente **se compromete** a…».
+- Frases largas y precisas, de estilo jurídico. Sin viñetas fuera de los apartados i), ii)… y del anexo a), b), c)…
+- **Términos definidos**: se definen la primera vez entre comillas («la “Propuesta”», the **"Proposal"**) y después se escriben siempre igual, con mayúscula.
+- Las siglas se explican la primera vez: «Impuesto sobre el Valor Añadido (“IVA”)», «Value Added Tax ("VAT")».
+- Cada servicio dice qué incluye y qué **no** incluye. Lo que no incluye «sería objeto de un presupuesto independiente» o «would be subject to a separate fee proposal».
+- Al final, siempre: los costes de terceros no están incluidos, la renovación del certificado digital va aparte, y tras la firma se enviarán los formularios de blanqueo de capitales y protección de datos.
 
 ## Términos definidos
 
-Se definen la primera vez, entre comillas y en negrita, y después se escriben siempre igual, con mayúscula:
-
-| Término | Qué es |
-|---|---|
-| the **"Proposal"** | La propuesta |
-| the **"Company"** | La sociedad cliente |
-| **"We"** or the **"Firm"** | RM Tax |
-| the **"Contract"** | La propuesta y su anexo, una vez aceptados |
-| the **"Parties"** | La sociedad y el despacho |
-| the **"Client"** | Quien da las instrucciones por parte de la sociedad |
+| Propuesta de sociedad (inglés) | Propuestas en castellano | Qué es |
+|---|---|---|
+| the **"Proposal"** | la **«Propuesta»** | La propuesta |
+| the **"Company"** | el **«Cliente»** (autónomo) · la **«Sociedad»** y el **«Establecimiento Permanente»** | El cliente |
+| **"We"** or the **"Firm"** | el **«Despacho»** | RM Tax |
+| the **"Contract"** | el **«Contrato»** | La propuesta y su anexo, una vez aceptados |
+| the **"Parties"** | las **«Partes»** | El cliente y el despacho |
 
 ## Saludo y despedida
 
-- **Saludo**: «Dear Sirs,». Es el que usa la propuesta, aunque haya un destinatario con nombre en «Addressee».
-- **Primera frase**: «Thank you very much for the opportunity to present our proposal (the "Proposal") to advise …».
-- **Cierre**: «We hope that the Proposal meets with your approval, as it would really be a pleasure for us to become your day-to-day partners in Spain.»
-- **Despedida**: «Please do not hesitate to contact us… We remain at your entire disposal.» y «Yours sincerely,».
+| | Sociedad (inglés) | Autónomo | Establecimiento permanente |
+|---|---|---|---|
+| Destinatario | *Client / Addressee* | «A la atención de: Dña. …» | «A la atención de: …» |
+| Saludo | «Dear Sirs,» | «Muy Sra. nuestra:» o «Muy Sr. nuestro:» | «Estimado …:» o «Estimada …:» |
+| Primera frase | «Thank you very much for the opportunity to present our proposal…» | «En primer lugar, queremos agradecerle la oportunidad de presentarle nuestra propuesta…» | «En primer lugar, muchas gracias por brindarnos la posibilidad de presentarle nuestra propuesta…» |
+| Cierre | «…it would really be a pleasure for us to become your day-to-day partners in Spain.» | «…sería un placer empezar a colaborar con usted en el día a día de su actividad.» | «…sería un placer colaborar con usted en la implantación y en el día a día del Establecimiento Permanente.» |
+| Despedida | «We remain at your entire disposal.» · «Yours sincerely,» | «Quedamos a su entera disposición.» · «Un cordial saludo,» | «Quedamos a su entera disposición.» · «Atentamente,» |
+
+En castellano se trata siempre **de usted**.
 
 ## Estructura
 
-Siempre la misma, en este orden:
+Siempre la del modelo, en este orden:
 
-1. Logo, lugar y fecha (arriba a la derecha), título y bloque *Client / Addressee*.
-2. Saludo y dos párrafos de introducción.
-3. **1. SERVICES COVERED BY THE PROPOSAL**: un apartado por bloque contratado (I a V). Cada bloque dice qué incluye y qué **no** incluye.
-4. **2. FEES**: *General information* (IVA, costes de terceros, fase de inicio, IPC) y *Specification of fees*, con un apartado por bloque en el mismo orden y numeración que en los servicios, y *Comprehensive figures*.
+1. Logo, lugar y fecha (arriba a la derecha), título y destinatario.
+2. Saludo y párrafos de introducción.
+3. **Servicios**, un apartado por servicio contratado, numerados con romanos.
+4. **Honorarios**, en el mismo orden y numeración que los servicios. En el establecimiento permanente, en dos tablas.
 5. Cierre, firma del despacho y espacio para la aceptación del cliente.
-6. **ANNEX** con las cláusulas del contrato (`despacho/clausulas-generales.md`).
+6. **Anexo** con las cláusulas del contrato (`despacho/clausulas-generales.md`).
 
-Si un bloque no se contrata, se quita en los servicios **y** en los honorarios, y se renumeran los que quedan.
+Si un servicio no se contrata, se quita en los servicios **y** en los honorarios, y se renumera lo que queda.
 
 ## Importes
 
-- Formato inglés con el código de la moneda delante: `EUR 250`, `EUR 1,000`. Sin decimales si son enteros.
-- Siempre **sin IVA**. La propuesta dice «VAT, which currently amounts to 21%, must be added to the figures included below.» No se calcula el IVA ni el total con IVA.
+- **Propuesta en inglés**: el código de la moneda delante y coma de miles: `EUR 250`, `EUR 1,000`.
+- **Propuestas en castellano**: el símbolo detrás y punto de miles: `250 €`, `90 €/mes + IVA`. En el establecimiento permanente, los importes del bloque I y de la nómina adicional van también en letra: «mil cuatrocientos (1.400) euros».
+- Siempre **sin IVA**, indicando que hay que añadirlo. No se calcula el IVA ni el total con IVA.
 - Las cuotas se dan **por mes**. No se pasan a importes anuales.
 
 ## Formato
 
-- Times New Roman 12, texto justificado.
-- Títulos de sección en mayúsculas, negrita y subrayado. Títulos de bloque en cursiva, negrita y subrayado, numerados con romanos.
-- Las cifras de honorarios, subrayadas.
+- Times New Roman, texto justificado.
+- Títulos de sección en mayúsculas, negrita y subrayado. Títulos de apartado en cursiva o negrita, numerados con romanos.
+- No se toca el formato de la plantilla.
 
 ## Correos al cliente
 
 **Supuesto**: no tenemos ningún correo de RM Tax a un cliente. Mientras no lo haya, el correo que acompaña a la propuesta:
 
-- va en el idioma del cliente; en castellano, de usted;
-- usa el mismo registro que la propuesta: «Dear Mr …,» o «Dear Ms …,» si hay destinatario con nombre;
-- es breve: agradece la petición, adjunta la propuesta, dice que hay que firmarla y devolverla si se acepta, y se despide con «We remain at your entire disposal. Yours sincerely,»;
+- va en el idioma de la propuesta;
+- usa el mismo registro que la propuesta y su mismo saludo y despedida;
+- es breve: agradece la petición, adjunta la propuesta, dice que hay que firmarla y devolverla si se acepta, y se despide;
 - no repite los importes ni promete plazos.
 
 ## Firma

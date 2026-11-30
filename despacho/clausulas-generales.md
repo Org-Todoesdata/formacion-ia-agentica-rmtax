@@ -9,9 +9,9 @@ stale_after: 2027-03-31
 
 # Cláusulas generales
 
-Resumen en castellano de los textos fijos de la propuesta. El texto que vale es el inglés de `despacho/plantillas/propuesta-de-servicios.docx`: **no se reescribe ni se cambia** en cada propuesta. Si un cliente pide cambiar una cláusula, lo decide un socio.
+Resumen en castellano de los textos fijos de las propuestas. El texto que vale es el de cada plantilla de `despacho/plantillas/`: **no se reescribe ni se cambia** en cada propuesta. Si un cliente pide cambiar una cláusula, lo decide un socio.
 
-## Bloques de servicios: qué incluyen y qué no
+## Propuesta de sociedad: qué incluye y qué no cada bloque
 
 | Bloque | Incluye | No incluye (va aparte) |
 |---|---|---|
@@ -20,6 +20,22 @@ Resumen en castellano de los textos fijos de la propuesta. El texto que vale es 
 | **III. Corporate compliance** | Actas de formulación y aprobación de cuentas anuales, las cuentas anuales y los poderes que necesite la sociedad en el día a día. | Operaciones fuera del curso ordinario: ampliaciones o reducciones de capital, reestructuraciones, contratos, asesoramiento mercantil o civil. Las presupuesta aparte el despacho o sus *legal partners*. |
 | **IV. Electronic postbox** | Alta (si hace falta), mantenimiento y revisión del buzón electrónico de la sociedad. Las notificaciones se dan por hechas a los diez días. | — |
 | **V. Ongoing consultancy** | Consultas contables, fiscales y societarias del día a día. | Memorándums y correos complejos que lleven muchas horas. |
+
+## Propuesta de autónomo: qué incluye y qué no
+
+| Apartado | Incluye | No incluye (va aparte) |
+|---|---|---|
+| **I. Alta en Hacienda y en la Seguridad Social** | Declaración censal de alta (epígrafe del IAE, regímenes de IVA e IRPF), alta en el RETA y asesoramiento sobre la base de cotización y las bonificaciones (tarifa plana). Primera obtención del certificado digital. | — |
+| **II. Contabilidad** | Libros registro de ingresos, gastos y bienes de inversión. Resumen trimestral a trimestre vencido. | Cierre mensual (coste adicional). |
+| **III. Declaraciones fiscales** | Todas las declaraciones (IVA, retenciones, pagos fraccionados, resumen anual del IVA y renta) y las informativas. **Sí incluye** los requerimientos de información y los procedimientos de gestión, y la asesoría tributaria básica. | Inspecciones, recursos, operaciones concretas, inversiones y planificación fiscal (presupuesto independiente). Consultas complejas, por horas. |
+| **IV. Buzón electrónico y certificado digital** | Mantenimiento y revisión del buzón (Seguridad Social y, en su caso, Hacienda) y renovación del certificado por caducidad. | Cada renovación del certificado se cobra aparte. |
+
+## Propuesta de establecimiento permanente: qué incluye y qué no
+
+| Bloque | Incluye | No incluye (va aparte) |
+|---|---|---|
+| **I. Implantación** (honorarios cerrados) | Documentación de la sociedad (certificado de existencia, acuerdo, nombramiento del representante, poderes) y coordinación de traducción jurada y apostilla; NIE de los administradores si hace falta; NIF y alta censal (modelo 036) e IAE; certificado digital y buzón; inscripción en la Seguridad Social, CCC y Sistema RED. | Aranceles notariales, tasas, traducciones juradas y apostillas (los facturan ellos). Análisis de la estructura óptima de implantación. |
+| **II. Servicios recurrentes** (cuotas mensuales) | Contabilidad separada del IRNR; todas las declaraciones (200 y 202 del IRNR, 303 y 390, 111, 115, 180 y 190, 216 y 296, 347 y 349) e informativas; buzón electrónico; renovación del certificado; nóminas, seguros sociales, altas y bajas, contratos y sanciones disciplinarias. | Estados consolidados, inspecciones, operaciones concretas, precios de transferencia, SMAC, despidos, litigios, inspecciones de trabajo y el régimen de impatriados («Ley Beckham»). |
 
 ## Información general de los honorarios
 
@@ -52,5 +68,20 @@ Al aceptar la propuesta, se aplican estas cláusulas. Letra a letra, como en el 
 | l) Blanqueo y protección de datos | La sociedad entrega la información que el despacho necesite para cumplir estas normas. |
 | m) Ley aplicable | Contrato mercantil: sus cláusulas y, en lo demás, el Código de Comercio. |
 | n) Jurisdicción | Juzgados y tribunales de Palma de Mallorca. |
+
+### Lo que cambia en los anexos en castellano
+
+Los anexos de las propuestas de autónomo y de establecimiento permanente siguen la misma lista a) a n), con estas diferencias:
+
+| Cláusula | Sociedad (inglés) | Autónomo | Establecimiento permanente |
+|---|---|---|---|
+| b) Duración y desistimiento | Tres meses de preaviso | Duración indefinida; tres meses de preaviso | Duración indefinida; desistimiento total o parcial con tres meses de preaviso, o quince días durante los tres primeros meses. Si se desiste antes de acabar la implantación, se pagan los trabajos hechos |
+| a) Documentación | Siete primeros días hábiles del mes | Igual | Igual, y las incidencias de nóminas antes del día 20 |
+| Certificado digital | El cliente autoriza su uso | El despacho lo obtiene en nombre del cliente; al terminar lo devuelve en cinco días hábiles | Igual, y además autorizado en el Sistema RED |
+| Domicilio y notificaciones | Cambio ante notario | Declaración censal de modificación | El despacho deja de revisar las notificaciones |
+| Responsabilidad | Doce cuotas mensuales | Doce mensualidades | Doce meses de honorarios, salvo dolo o culpa grave |
+| Jurisdicción | Palma de Mallorca | **Madrid** | **Madrid** |
+
+La propuesta de establecimiento permanente lleva además un apartado de **confidencialidad** en el cuerpo de la propuesta.
 
 La cláusula f) es la que permite que un agente como el de esta formación ayude a preparar el trabajo del cliente. Se trata en la sesión 3, con las reglas de uso (`ejercicios/S3-4.md`).

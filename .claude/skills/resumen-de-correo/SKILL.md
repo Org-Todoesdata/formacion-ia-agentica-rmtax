@@ -19,7 +19,8 @@ Convierte un correo en un resumen de media página que una persona del despacho 
 3. **Resume qué pide** en una a tres frases, con sus palabras cuando sean importantes. Si pide varias cosas, haz una lista.
 4. **Saca los plazos**: fechas que menciona («antes de final de mes», «a partir de enero») convertidas a fecha concreta cuando se pueda, tomando como referencia la fecha del correo.
 5. **Detecta los datos que faltan** para poder atenderlo. Para una petición de propuesta, comprueba como mínimo:
-   - nombre de la sociedad y si ya está constituida o en constitución;
+   - qué tipo de cliente es (sociedad, autónomo o establecimiento permanente de una sociedad extranjera) y, por tanto, qué plantilla le toca;
+   - nombre del cliente y si ya está constituido o dado de alta;
    - quién es el socio (por ejemplo, una matriz extranjera) y a qué se va a dedicar;
    - si está en fase de inicio o ya en funcionamiento;
    - qué bloques de servicios necesita (`despacho/clausulas-generales.md`) y si pide algo fuera de ellos;
