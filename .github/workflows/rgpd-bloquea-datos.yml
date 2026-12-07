@@ -1,0 +1,115 @@
+# RGPD · bloquea ficheros de datos y credenciales (medida 4.3 del encargo de protección de datos)
+# Fuente única: Org-Todoesdata/Todoesdata · tooling/guardia-rgpd/ci/rgpd-bloquea-datos.yml (v2, 2026-12-07).
+# Se despliega igual en todos los repos; no lo edites en un repo suelto.
+#
+# Mira SOLO lo que añade o modifica cada push (no el árbol entero): un fichero antiguo no pone
+# en rojo todos los push de un repo; los ya versionados se revisan en el rastreo trimestral (4.4).
+# Mismas reglas que la guardia local (tooling/guardia-rgpd), que es la que bloquea antes del commit:
+#   - extensión de datos fuera de una carpeta sintetico/  - nombre de credencial (.env, .pem, accesos.txt…)
+#   - fichero de más de 5 MB                               - secretos según gitleaks (con --redact)
+# Excepciones: `.rgpd-excepciones` en la raíz, formato de la guardia: `ruta | blob:<id> | motivo | quién | fecha`.
+#   blob:<id> aprueba ese contenido exacto; blob:* solo perdona la extensión (no el tamaño ni los secretos).
+name: RGPD · bloquea ficheros de datos
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  rgpd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Qué entra en este push
+        id: rango
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+        run: |
+          set -eu
+          if [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BASE="$BEFORE"
+          else
+            # rama nueva o push forzado: lo que la rama trae frente a la rama por defecto
+            BASE=$(git merge-base "origin/$DEFAULT" "$AFTER" 2>/dev/null || true)
+            if [ -z "$BASE" ] || [ "$BASE" = "$AFTER" ]; then BASE=$(git hash-object -t tree /dev/null); fi
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          git diff --name-only --diff-filter=AMR -z "$BASE" "$AFTER" > "$RUNNER_TEMP/ficheros"
+          echo "Ficheros nuevos o modificados: $(tr -cd '\0' < "$RUNNER_TEMP/ficheros" | wc -c)"
+
+      - name: Extensiones de datos, credenciales y tamaño
+        env:
+          AFTER: ${{ github.sha }}
+        run: |
+          python3 - "$RUNNER_TEMP/ficheros" <<'PY'
+          import os, re, subprocess, sys
+          after = os.environ["AFTER"]
+          paths = [p for p in open(sys.argv[1], "rb").read().decode("utf-8", "replace").split("\0") if p]
+          EXT = {"csv","tsv","xlsx","xls","xlsm","parquet","feather","avro","sqlite","sqlite3","db","mdb",
+                 "accdb","bak","dump","sav","pkl","pbix","eml","msg"}
+          CRED = re.compile(r"(^|/)(\.env(\..+)?|.*\.(pem|key|pfx|p12)|(accesos|credenciales|passwords?|secrets?)\.(txt|json|ya?ml|ini|cfg|zip))$", re.I)
+          OK_ENV = re.compile(r"\.env\.(example|sample|template|ejemplo)$", re.I)
+          MAX = 5 * 1024 * 1024
+          exc = {}
+          try:
+              for l in open(".rgpd-excepciones", encoding="utf-8"):
+                  l = l.strip()
+                  if not l or l.startswith("#"): continue
+                  partes = [x.strip() for x in l.split("|")]
+                  if len(partes) >= 2 and partes[1].startswith("blob:"):
+                      exc[partes[0].strip("`")] = partes[1][5:]
+          except FileNotFoundError:
+              pass
+          def blob(p):
+              r = subprocess.run(["git", "rev-parse", f"{after}:{p}"], capture_output=True, text=True)
+              return r.stdout.strip()
+          def size(p):
+              r = subprocess.run(["git", "cat-file", "-s", f"{after}:{p}"], capture_output=True, text=True)
+              return int(r.stdout.strip() or 0)
+          malos = []
+          for p in paths:
+              if p == ".rgpd-excepciones": continue
+              e = exc.get(p)
+              if e and e != "*" and e == blob(p):
+                  print(f"aprobado en .rgpd-excepciones: {p}"); continue
+              motivos = []
+              ext = p.rsplit(".", 1)[-1].lower() if "." in p.rsplit("/", 1)[-1] else ""
+              sint = any(seg.lower() == "sintetico" for seg in p.split("/")[:-1])
+              if ext in EXT and not sint and e != "*":
+                  motivos.append(f"extensión de datos .{ext}")
+              if CRED.search(p) and not OK_ENV.search(p):
+                  motivos.append("nombre de fichero de credenciales")
+              if size(p) > MAX:
+                  motivos.append(f"más de 5 MB ({size(p) // (1024*1024)} MB)")
+              if motivos:
+                  malos.append(p)
+                  print(f"::error file={p}::RGPD: {'; '.join(motivos)}")
+          if malos:
+              print("\nLos datos reales de cliente van al Drive del cliente y las credenciales a Zoho Vault, nunca al repo.")
+              print("Sácalo del repo, añádelo al .gitignore y, si eran datos reales o credenciales, avisa hoy al")
+              print("coordinador de protección de datos. Falso positivo: pide la línea de .rgpd-excepciones con la")
+              print("guardia local (tooling/guardia-rgpd) y que se revise en el PR.")
+              sys.exit(1)
+          print("Sin hallazgos.")
+          PY
+
+      - name: Secretos (gitleaks)
+        # también cuando el paso anterior falla: un push puede traer a la vez un CSV y una clave
+        if: ${{ !cancelled() && steps.rango.outcome == 'success' }}
+        env:
+          BASE: ${{ steps.rango.outputs.base }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -eu
+          VER=8.30.1
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz" | tar -xz -C "$RUNNER_TEMP" gitleaks
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then RANGO="$BASE..$AFTER"; else RANGO="$AFTER"; fi
+          "$RUNNER_TEMP/gitleaks" git --no-banner --redact --log-opts="$RANGO" .
