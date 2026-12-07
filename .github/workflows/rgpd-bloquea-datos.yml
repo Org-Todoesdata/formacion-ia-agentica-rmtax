@@ -38,8 +38,9 @@ jobs:
             BASE="$BEFORE"
           else
             # rama nueva o push forzado: lo que la rama trae frente a la rama por defecto
+            # (si la rama apunta a un commit que ya está en la rama por defecto, no trae nada nuevo)
             BASE=$(git merge-base "origin/$DEFAULT" "$AFTER" 2>/dev/null || true)
-            if [ -z "$BASE" ] || [ "$BASE" = "$AFTER" ]; then BASE=$(git hash-object -t tree /dev/null); fi
+            if [ -z "$BASE" ]; then BASE=$(git hash-object -t tree /dev/null); fi
           fi
           echo "base=$BASE" >> "$GITHUB_OUTPUT"
           git diff --name-only --diff-filter=AMR -z "$BASE" "$AFTER" > "$RUNNER_TEMP/ficheros"
